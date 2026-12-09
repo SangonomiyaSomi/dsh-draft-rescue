@@ -1,7 +1,7 @@
-url: https://github.com/<owner>/dsh-show-hidden-session
-name: <owner>/dsh-show-hidden-session
+url: https://github.com/SangonomiyaSomi/dsh-show-hidden-session
+name: SangonomiyaSomi/dsh-show-hidden-session
 category: session
-icon: https://raw.githubusercontent.com/<owner>/dsh-show-hidden-session/main/assets/icon-180.png
+icon: https://raw.githubusercontent.com/SangonomiyaSomi/dsh-show-hidden-session/main/assets/icon-180.png
 description:
   en: Finds unsent composer drafts that persist in the browser for DSH sessions no longer reachable from the sidebar, and restores them into a new or existing session.
   zh: 找出浏览器里仍保存着未发送草稿、但侧边栏已无法打开的 DSH 会话，并把草稿恢复到新会话或原会话。
