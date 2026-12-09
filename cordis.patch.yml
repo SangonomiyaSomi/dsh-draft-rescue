@@ -1,0 +1,6 @@
+# `dsh-show-hidden-session` bundle layer. The Profile's bundle stack owns this
+# file: install and remove the plugin through Plugin Manager (profile bundles),
+# not by editing the list here.
+- insert:
+    - id: dsh-show-hidden-session
+      name: 'dsh-show-hidden-session'
