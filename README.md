@@ -30,13 +30,16 @@ DSH 的输入草稿保存在浏览器 `localStorage` 的 `dsh.conversation.<sess
 
 ## Install
 
+From GitHub (this repository):
+
 ```sh
-dsh plugin add dsh-show-hidden-session
+git clone https://github.com/SangonomiyaSomi/dsh-show-hidden-session
+dsh plugin add ./dsh-show-hidden-session
 ```
 
-or from the Web UI: **Plugins → install bundle**.
+Or install the prebuilt package attached to the [v0.1.0 release](https://github.com/SangonomiyaSomi/dsh-show-hidden-session/releases/tag/v0.1.0).
 
-Restart/refresh the Web UI after installing, then look for the **"Hidden sessions"** button at the bottom of the conversation composer.
+Refresh the Web UI after installing, then look for the **"Hidden sessions"** button at the bottom of the conversation composer.
 
 ## Usage
 
