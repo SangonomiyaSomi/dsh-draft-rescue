@@ -1,4 +1,4 @@
-# dsh-show-hidden-session
+# dsh-draft-rescue
 
 **Don't lose what you typed.** DSH keeps an unsent draft in your browser even when the session it belongs to is gone from the sidebar. This plugin finds those drafts, lists them, and lets you copy, download, or restore them into a real session.
 
@@ -33,13 +33,13 @@ DSH 的输入草稿保存在浏览器 `localStorage` 的 `dsh.conversation.<sess
 From GitHub (this repository):
 
 ```sh
-git clone https://github.com/SangonomiyaSomi/dsh-show-hidden-session
-dsh plugin add ./dsh-show-hidden-session
+git clone https://github.com/SangonomiyaSomi/dsh-draft-rescue
+dsh plugin add ./dsh-draft-rescue
 ```
 
-Or install the prebuilt package attached to the [v0.1.0 release](https://github.com/SangonomiyaSomi/dsh-show-hidden-session/releases/tag/v0.1.0).
+Or install the prebuilt package attached to the [v0.1.0 release](https://github.com/SangonomiyaSomi/dsh-draft-rescue/releases/tag/v0.1.0).
 
-Refresh the Web UI after installing, then look for the **"Hidden sessions"** button at the bottom of the conversation composer.
+Refresh the Web UI after installing, then look for the **"Draft rescue"** button at the bottom of the conversation composer.
 
 ## Usage
 

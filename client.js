@@ -1,5 +1,5 @@
 /**
- * dsh-show-hidden-session — Client entry.
+ * dsh-draft-rescue — Client entry.
  *
  * Lists every conversation draft persisted in localStorage, including drafts
  * whose Session no longer appears in the sidebar (blank / hidden sessions), and
@@ -10,7 +10,7 @@
  * frame-wide overlay slot so it is not clipped by the sidebar.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-show-hidden-session',
+  id: 'dsh-draft-rescue',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
@@ -340,13 +340,13 @@ window.__ModuleLoader__.load({
         pluginCtx = ctx;
         ctx.slots.inject('sidebar.footer.action', () => ctx.slots.register({
           name: 'sidebar.footer.action',
-          id: 'dsh-show-hidden-session',
+          id: 'dsh-draft-rescue',
           order: 90,
           label: () => L('Draft rescue', '草稿救援'),
         }, FooterAction));
         ctx.slots.inject('shell.overlay', () => ctx.slots.register({
           name: 'shell.overlay',
-          id: 'dsh-show-hidden-session-panel',
+          id: 'dsh-draft-rescue-panel',
           order: 90,
         }, DraftPanel));
       },

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Show Hidden Sessions",
-    "description": "Surface blank or hidden sessions and rescue their unsent drafts before they are lost."
+    "title": "Draft Rescue",
+    "description": "Find DSH sessions whose unsent composer drafts are stuck in the browser, then restore, copy, or download those drafts before they are lost."
   }
 }

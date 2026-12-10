@@ -1,5 +1,5 @@
 /**
- * Host-side entry for dsh-show-hidden-session.
+ * Host-side entry for dsh-draft-rescue.
  *
  * The plugin is presentation-only: hidden sessions are discovered from the
  * Client conversation store (localStorage) and the Client slot surfaces them.
