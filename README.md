@@ -20,7 +20,7 @@ DSH 的输入草稿保存在浏览器 `localStorage` 的 `dsh.conversation.<sess
   - **Copy** — copy the draft to the clipboard.
   - **Download** — save the draft as a `.txt` file.
   - **Delete** — remove the stale `localStorage` key after you've recovered or discarded it.
-- A footer button next to the composer shows how many drafts are waiting; opening it lazily scans, so nothing runs in the background.
+- A pinned panel row in the left sidebar (the panel list, after Plugins and Schedules) shows how many drafts are waiting and opens the rescue page; nothing scans in the background.
 
 ## Where it runs
 
@@ -37,13 +37,13 @@ git clone https://github.com/SangonomiyaSomi/dsh-draft-rescue
 dsh plugin add ./dsh-draft-rescue
 ```
 
-Or install the prebuilt package attached to the [v0.1.0 release](https://github.com/SangonomiyaSomi/dsh-draft-rescue/releases/tag/v0.1.0).
+Or install the prebuilt package attached to the [v0.1.1 release](https://github.com/SangonomiyaSomi/dsh-draft-rescue/releases/tag/v0.1.1).
 
-Refresh the Web UI after installing, then look for the **"Draft rescue"** button at the bottom of the conversation composer.
+Refresh the Web UI after installing, then look for the **"Draft rescue"** row in the left sidebar's panel list.
 
 ## Usage
 
-1. Click the footer button (badge = number of hidden drafts found).
+1. Click the **Draft rescue** row in the left sidebar (the badge = number of drafts found).
 2. Review the list: each row shows the draft's first line, character count, and session id.
 3. Choose **Restore into new session** to keep the text and send it from a normal session — this is the safe path when the original session no longer exists.
 4. If the original session file still exists, **Open** it instead and the draft will be waiting in its composer.

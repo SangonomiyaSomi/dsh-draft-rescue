@@ -2,7 +2,7 @@
 
 安装来源：**GitHub**（不使用 npm）。
 - 仓库：https://github.com/SangonomiyaSomi/dsh-draft-rescue
-- 预构建包：`v0.1.0` Release 的 `dsh-draft-rescue-0.1.0.tgz`
+- 预构建包：`v0.1.1` Release 的 `dsh-draft-rescue-0.1.1.tgz`
 
 市场不托管代码。它读 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
 列表（默认索引 `https://awesome-dsh-plugin.com/plugins.json`），所以「发布到市场」= 列表收录。
@@ -11,7 +11,7 @@
 
 - GitHub 仓库 `SangonomiyaSomi/dsh-draft-rescue` 公开，已推送 `main`，含 topic `dsh-plugin`；
 - `package.json` 声明 `dsh.bundle.patch`，可从源码安装；
-- Release `v0.1.0` 附有预构建 tgz（列表条目用 `tarball:` 指向它）。
+- Release `v0.1.1` 附有预构建 tgz（列表条目用 `tarball:` 指向它）。
 
 ## 提交 awesome 列表条目
 
@@ -26,7 +26,7 @@
 - [x] My repo has the `dsh-plugin` topic.
 - [x] `category: session`.
 - [x] Description states what the plugin does, no superlatives.
-- [x] The prebuilt tarball for `v0.1.0` is attached to the GitHub Release.
+- [x] The prebuilt tarball for `v0.1.1` is attached to the GitHub Release.
 ```
 
 4. CI 通过后由维护者合并，站点与市场自动重建（通常一天内）。
@@ -48,5 +48,5 @@ npm pack --dry-run            # 查看包内容
 
 1. 改 `package.json` 版本号；
 2. `npm pack` 生成新 tgz，在 GitHub 建新 Release（tag `vX.Y.Z`）并上传；
-3. 若 awesome 条目的 `tarball` 用固定 tag（当前是 `v0.1.0`），需同步改链接；若改为
+3. 若 awesome 条目的 `tarball` 用固定 tag（当前是 `v0.1.1`），需同步改链接；若改为
    `latest/download/` 则资产名不能带版本号，否则旧链接会 404。

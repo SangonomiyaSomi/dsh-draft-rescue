@@ -1,6 +1,6 @@
 {
   "name": "dsh-draft-rescue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "type": "module",
   "description": "Surface hidden DSH sessions and rescue their unsent drafts before they are lost.",

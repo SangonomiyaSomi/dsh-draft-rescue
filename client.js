@@ -6,8 +6,10 @@
  * offers to open the original Session, move the text into a new Session, copy
  * it, download it, or delete it.
  *
- * The button lives in the sidebar footer; the rescue panel renders in the
- * frame-wide overlay slot so it is not clipped by the sidebar.
+ * The entry is a pinned global panel row in the left sidebar: the icon
+ * registers into `sidebar.panellist`, the draft count into
+ * `sidebar.panellist.trailing`, and the rescue page into the root `main`
+ * keyed slot under the same id, so selecting the sidebar row opens the page.
  */
 window.__ModuleLoader__.load({
   id: 'dsh-draft-rescue',
@@ -15,9 +17,9 @@ window.__ModuleLoader__.load({
     const React = require('react');
     const h = React.createElement;
     const DRAFT_PREFIX = 'dsh.conversation.';
+    const PANEL_ID = 'dsh-draft-rescue';
 
     let pluginCtx = null;
-    let open = false;
     let currentVisibleIds = null;
     let copiedId = null;
     const listeners = new Set();
@@ -115,68 +117,42 @@ window.__ModuleLoader__.load({
       }, label);
     }
 
-    function FooterAction(props) {
+    /** The pinned global panel row's icon (sidebar.panellist). */
+    function SidebarIcon(props) {
+      const size = Math.max(12, Number(props && props.size) || 16);
+      return icon(size);
+    }
+
+    /** The draft count beside the panel row's label (sidebar.panellist.trailing). */
+    function SidebarTrailing(props) {
+      const drafts = readDrafts();
+      if (!drafts.length) return null;
+      return h('span', {
+        style: {
+          minWidth: 16,
+          height: 16,
+          padding: '0 4px',
+          borderRadius: 8,
+          background: 'var(--dsw-alias-brand-primary)',
+          color: '#fff',
+          fontSize: 10,
+          lineHeight: '16px',
+          textAlign: 'center',
+          fontWeight: 600,
+        },
+      }, String(drafts.length));
+    }
+
+    /** The rescue page opened by the sidebar row (root `main` keyed slot). */
+    function DraftRescuePage(props) {
       const [, force] = React.useState(0);
       React.useEffect(() => subscribe(() => force((n) => n + 1)), []);
-      const [hovered, setHovered] = React.useState(false);
 
       // Rendering-time read keeps the hook usage legal and refreshes the visibility set.
       currentVisibleIds = readVisibleIds(props);
 
       const drafts = readDrafts();
-      const wide = !!(props && props.wide);
-      const label = L('Draft rescue', '草稿救援');
-
-      return h('button', {
-        type: 'button',
-        title: label,
-        'aria-label': label,
-        onMouseEnter: () => setHovered(true),
-        onMouseLeave: () => setHovered(false),
-        onClick: () => { open = !open; emit(); },
-        style: {
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 6,
-          border: 'none',
-          borderRadius: 6,
-          cursor: 'pointer',
-          color: 'var(--dsw-alias-label-secondary)',
-          background: hovered ? 'var(--dsw-alias-bg-layer-1)' : 'transparent',
-          padding: wide ? '5px 9px' : '6px',
-          font: 'inherit',
-          fontSize: 12.5,
-        },
-      }, [
-        icon(wide ? 15 : 18),
-        wide ? h('span', { key: 'text' }, label) : null,
-        drafts.length > 0 ? h('span', {
-          key: 'badge',
-          style: {
-            minWidth: 16,
-            height: 16,
-            padding: '0 4px',
-            borderRadius: 8,
-            background: 'var(--dsw-alias-brand-primary)',
-            color: '#fff',
-            fontSize: 10,
-            lineHeight: '16px',
-            textAlign: 'center',
-            fontWeight: 600,
-          },
-        }, String(drafts.length)) : null,
-      ]);
-    }
-
-    function DraftPanel() {
-      const [, force] = React.useState(0);
-      React.useEffect(() => subscribe(() => force((n) => n + 1)), []);
-      if (!open) return null;
-
-      const drafts = readDrafts();
       const hiddenOf = (id) => (currentVisibleIds ? !currentVisibleIds.has(id) : null);
-
-      function close() { open = false; emit(); }
 
       function copyDraft(draft) {
         const mark = () => {
@@ -218,7 +194,6 @@ window.__ModuleLoader__.load({
         try {
           if (ws && typeof ws.openSession === 'function') {
             ws.openSession(draft.sessionId);
-            close();
             return;
           }
         } catch { /* fall through to copy */ }
@@ -230,7 +205,6 @@ window.__ModuleLoader__.load({
         try {
           if (ws && typeof ws.startSession === 'function') {
             ws.startSession(undefined, { prompt: draft.text, whenDraftExists: 'append' });
-            close();
             return;
           }
         } catch { /* fall through to copy */ }
@@ -284,45 +258,23 @@ window.__ModuleLoader__.load({
 
       return h('div', {
         style: {
-          position: 'fixed',
-          inset: 0,
-          zIndex: 1000,
-          pointerEvents: 'auto',
-          background: 'rgba(0, 0, 0, 0.35)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: 16,
+          height: '100%',
+          overflow: 'auto',
+          boxSizing: 'border-box',
+          padding: '20px 24px 28px',
         },
-        onClick: close,
       }, [
         h('div', {
-          key: 'panel',
-          onClick: (event) => event.stopPropagation(),
-          style: {
-            width: 'min(640px, 94vw)',
-            maxHeight: '76vh',
-            overflow: 'auto',
-            background: 'var(--dsw-alias-bg-base)',
-            border: '1px solid var(--dsw-alias-border-l1)',
-            borderRadius: 12,
-            boxShadow: '0 16px 48px rgba(0, 0, 0, 0.28)',
-            padding: 16,
-          },
+          key: 'inner',
+          style: { maxWidth: 760, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 14 },
         }, [
-          h('div', { key: 'title', style: { display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 } }, [
-            icon(18),
-            h('span', { key: 't', style: { fontSize: 14, fontWeight: 600, color: 'var(--dsw-alias-label-primary)' } }, L('Draft rescue', '草稿救援')),
+          h('div', { key: 'title', style: { display: 'flex', alignItems: 'center', gap: 10 } }, [
+            icon(22),
+            h('span', { key: 't', style: { fontSize: 16, fontWeight: 600, color: 'var(--dsw-alias-label-primary)' } }, L('Draft rescue', '草稿救援')),
+            h('span', { key: 'count', style: { fontSize: 12.5, color: 'var(--dsw-alias-label-secondary)' } }, L(drafts.length + ' draft(s)', drafts.length + ' 份草稿')),
             h('span', { key: 'spacer', style: { flex: 1 } }),
-            h('button', {
-              key: 'close',
-              type: 'button',
-              onClick: close,
-              'aria-label': L('Close', '关闭'),
-              style: { border: 'none', background: 'transparent', cursor: 'pointer', fontSize: 18, lineHeight: 1, color: 'var(--dsw-alias-label-secondary)', padding: '2px 6px' },
-            }, '×'),
           ]),
-          h('div', { key: 'hint', style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)', marginBottom: 12 } },
+          h('div', { key: 'hint', style: { fontSize: 12, color: 'var(--dsw-alias-label-secondary)' } },
             L(
               'Unsent drafts stored for sessions. Open the original session to restore its draft, or move the text into a new session.',
               '这里列出已保存但未发送的会话草稿。可打开原会话恢复草稿，或把文本填入新会话。',
@@ -338,19 +290,21 @@ window.__ModuleLoader__.load({
       inject: ['slots'],
       apply(ctx) {
         pluginCtx = ctx;
-        ctx.slots.inject('sidebar.footer.action', () => ctx.slots.register({
-          name: 'sidebar.footer.action',
-          id: 'dsh-draft-rescue',
-          order: 90,
+        ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
+          name: 'sidebar.panellist',
+          id: PANEL_ID,
+          order: 20,
           label: () => L('Draft rescue', '草稿救援'),
-        }, FooterAction));
-        ctx.slots.inject('shell.overlay', () => ctx.slots.register({
-          name: 'shell.overlay',
-          id: 'dsh-draft-rescue-panel',
-          order: 90,
-        }, DraftPanel));
+        }, SidebarIcon));
+        ctx.slots.inject('sidebar.panellist.trailing', () => ctx.slots.register({
+          name: 'sidebar.panellist.trailing',
+          id: PANEL_ID,
+        }, SidebarTrailing));
+        ctx.slots.inject('main', () => ctx.slots.register({
+          name: 'main',
+          key: PANEL_ID,
+        }, DraftRescuePage));
       },
     };
   },
 });
-
